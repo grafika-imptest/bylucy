@@ -1,0 +1,17 @@
+{
+  "name": "bylucy-eshop-navrh",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs 5400",
+    "dev": "node serve.mjs 5400",
+    "build:data": "node tools/build-data.mjs",
+    "check": "node --check dist/app.js && node --check dist/presets.js && node --check dist/experience.js && node --check dist/checkout.js && node --check dist/motion.js",
+    "test": "node tools/test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.1",
+    "sharp": "^0.34.5"
+  }
+}
