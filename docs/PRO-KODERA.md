@@ -3,13 +3,13 @@
 Grafický návrh e-shopu **Lucy Diamonds** je postavený jako **funkční statický prototyp** na šabloně Brave Shop (styl Interiér). Slouží jako předloha pro nakódování do BraveCMS.
 Obsah, fotky, kategorie a texty jsou převzaté ze současného e-shopu https://bylucy.braveshop.cz/ (stav 1. 12. 2026). Komponenty, animace a objednávka ve 4 krocích jsou ze šablony. Nová je vizuální vrstva značky.
 
-- **Živý náhled:** https://grafika-imptest.github.io/bylucy/ *(zatím nezveřejněno, Pages čekají na pokyn)*
-- **Zdrojové kódy:** https://github.com/grafika-imptest/bylucy *(privátní repozitář)*
+- **Živý náhled:** https://grafika-imptest.github.io/bylucy/
+- **Zdrojové kódy:** https://github.com/grafika-imptest/bylucy
 - **Stažení jako ZIP:** https://github.com/grafika-imptest/bylucy/archive/refs/heads/main.zip
 - **Původní e-shop (zdroj obsahu):** https://bylucy.braveshop.cz/
 - **Šablona:** https://github.com/grafika-imptest/brave-shop
 
-> Stav k 1. 12. 2026 (verze 1 – první návrh k připomínkám).
+> Stav k 1. 12. 2026 (verze 1.1 – první návrh + úpravy hlavičky, hero, tlačítek a karet).
 
 ---
 
@@ -58,8 +58,8 @@ npm test         # funkční testy v Edge (21 scénářů, desktop 1440 / tablet
 ```
 
 - Nasazuje se **jen obsah složky `dist/`** na libovolný statický hosting (cesty jsou relativní).
-- **Cache-busting:** po změně CSS/JS zvýšit `?v=N` u odkazů v `dist/index.html` (teď `v=14`).
-- Náhled na GitHub Pages (až na pokyn): `git subtree split --prefix dist -b gh-pages && git push -f origin gh-pages`.
+- **Cache-busting:** po změně CSS/JS zvýšit `?v=N` u odkazů v `dist/index.html` (teď `v=16`).
+- Nasazení náhledu na GitHub Pages (větev `gh-pages` = obsah `dist/`): `git subtree split --prefix dist -b gh-pages && git push -f origin gh-pages`.
 
 ---
 
@@ -72,7 +72,7 @@ dist/app.js                jádro: router, košík, varianty (zlato / velikost /
                            účet, CZK/EUR, cookies, kontaktní panel, mega menu
 dist/experience.js         šablony: úvod, karta, detail šperku, obsahové stránky, oblíbené, porovnání
 dist/checkout.js           objednávka ve 4 krocích (data SHIP, PAY, COUNTRIES)
-dist/motion.js             Lenis, odhalování, parallax, karusely, kurzor, magnetická tlačítka, slider
+dist/motion.js             Lenis, odhalování, parallax, karusely, kurzor, slider
 dist/styles.css            styly šablony + na konci vrstva značky „ByLucy“ (barvy, písmo, ostré hrany)
 dist/assets/m/             fotky ve WebP: name.webp (max 1600 px) + name-s.webp (720 px), SVG ilustrace stránek
 dist/assets/lucy-diamonds-logo*.svg   logo (tmavé / bílé nad fotkou)
@@ -109,7 +109,7 @@ Veškerý obsah je v `dist/presets.js` v objektu `window.SHOP`:
 ## 5. Klíčové funkce k zachování
 
 1. **Hero slider** přes celou obrazovku pod průhlednou hlavičkou, hlavička se při scrollu dolů skrývá. **Automatické přepínání po 6 s** (proměnná `--hero-dur` a `data-autoplay` na `.hero`), fotka se během slidu pomalu přibližuje (zoom 1 → 1,09), průběh je tenká linka pod kartou produktu (na mobilu nad šipkami). Pauza při najetí na kartu, tlačítka nebo šipky, při skryté záložce a mimo obrazovku; při `prefers-reduced-motion` se nepřepíná.
-2. **Produktová karta** 4:5 – packshot, při najetí prolnutí do druhé fotky (detail na ruce), rychlý nákup, oblíbené, porovnání, tečky barev zlata.
+2. **Produktová karta** 4:5 – packshot, při najetí se krátkým prolnutím (0,35 s, bez multiply) vymění za **fotku v akci** (prsten na ruce, náhrdelník na krku). Fotku vybírá generátor dat podle podílu tónů pleti (pole `hover`); když šperk žádnou takovou nemá, použije 2. fotku galerie. Dál rychlý nákup, oblíbené, porovnání, tečky barev zlata.
 3. **Varianty šperku** – barva zlata (vzorník), velikost prstenu (povinná, bez ní nejde do košíku), rytina s textem do 30 znaků. Varianta se propisuje do košíku i objednávky.
 4. **Mega menu** s podkategoriemi, rádcem a náhledem fotky. **Burger menu i na desktopu** (vlevo od loga, popisek „Menu“ od 1281 px): Kolekce Bubbles, Na zakázku, Gravírování, Certifikáty, O nás, Kontakty, průvodci, kontakt na showroom, účet, oblíbené, porovnání a měna. V hlavičce zůstávají jen kategorie a ikony; mezi 1001–1200 px se ikony účtu, porovnání a kontaktu přesouvají do menu.
 5. **Karusely** tažením myší se setrvačností a ukazatelem průběhu.
@@ -131,7 +131,7 @@ Veškerý obsah je v `dist/presets.js` v objektu `window.SHOP`:
   - pudrová modř `--powder #B0E0E6` – horní lišta a patička jako na webu
   - šalvěj `#B1BCAE`, mlha `#E6E9E0`, olivová `#73806F`
 - **Ostré hrany:** `border-radius: 0` u karet, tlačítek, polí, obrázků, chipů, dialogů i ikonových tlačítek. Kruhové zůstaly jen vzorníky barev zlata, hotspoty, kurzor a tečky galerie.
-- **Tlačítka:** Montserrat 11 px, verzálky, prostrkání .18em; plné zelené `.btn.dark`, obrysové `.btn`, bílé nad fotkou `.btn.light`. **Hover:** šikmý odlesk světla přejede přes tlačítko jako po šperku (`::after`, 1,25 s; na bílém tlačítku šampaňský tón) a tlačítko se zvětší o 3 % (vlastnost `scale`, nebije se s magnetickým posunem). Totéž u „Rychlý nákup“ a CTA scén. Při `prefers-reduced-motion` bez odlesku i zvětšení.
+- **Tlačítka:** Montserrat 11 px, verzálky, prostrkání .18em; plné zelené `.btn.dark`, obrysové `.btn`, bílé nad fotkou `.btn.light`. **Hover:** šikmý odlesk světla přejede přes tlačítko jako po šperku (`::after`, 1,25 s; na bílém tlačítku šampaňský tón) a tlačítko se zvětší o 3 %; magnetický posun tlačítek za myší je vypnutý. Totéž u „Rychlý nákup“ a CTA scén. Při `prefers-reduced-motion` bez odlesku i zvětšení.
 - **Packshoty** mají `mix-blend-mode: multiply` – bílé pozadí fotek splyne s teplým podkladem karet.
 - **Logo:** `dist/assets/lucy-diamonds-logo.svg` (originál z webu) a bílá verze (přebarvená kopie). **Favicon** `dist/favicon.svg` je dočasný monogram „LD“ – web značky žádný favicon nemá.
 - Responzivita: hlavní zlomy 1000 px a 760 px, hlavička ověřená na 1100–2560 px.

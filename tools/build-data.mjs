@@ -110,8 +110,6 @@ const SHOP={key:'bylucy',name:'Lucy Diamonds',tagline:S.brand.tagline,meta:S.hom
  subcategories:{zasnubni:['Bílé zlato','Žluté zlato','Růžové zlato'],snubni:['Pro ni','Pro něj'],prsteny:['Bílé zlato','Žluté zlato','Růžové zlato'],nausnice:['Bílé zlato','Žluté zlato','Růžové zlato'],nahrdelniky:['Náhrdelníky','Přívěsky'],naramky:['Bílé zlato','Žluté zlato','Růžové zlato']},
  golds:GOLD,products,pages,home:homeData,footer:S.footer,contacts:S.footer.contacts,contactPanel:S.nav.contactPanel,shipping:S.shipping,payment:S.payment,
  source:'https://bylucy.braveshop.cz/'};
-writeFileSync(ROOT+'dist/presets.js',`/* Data e-shopu Lucy Diamonds převzatá z https://bylucy.braveshop.cz/ (stav 1. 12. 2026).\n   Generuje tools/build-data.mjs ze složky raw/ – ručně neupravovat, raději upravit generátor. */\nwindow.SHOP=${JSON.stringify(SHOP)};\n`);
-
 /* ---------- obrázky ---------- */
 let n=0,up=0;
 for(const [name,file] of used){
@@ -120,4 +118,11 @@ for(const [name,file] of used){
  const img=()=>sharp(src).flatten({background:'#ffffff'});const m=await sharp(src).metadata();
  await img().resize({width:Math.min(1600,m.width)}).webp({quality:82}).toFile(OUT+name+'.webp');
  await img().resize({width:Math.min(720,m.width)}).webp({quality:80}).toFile(OUT+name+'-s.webp');n++;}
+
+/* ---------- fotka „v akci“ pro hover karty ----------
+   Z galerie (bez 1. packshotu) vybere snímek s největším podílem tónů pleti = šperk na ruce / na krku / v uchu.
+   Když žádný snímek nemá aspoň 15 % pleti, použije 2. fotku galerie. Výsledek je v products[].hover. */
+async function skin(name){const {data,info}=await sharp(OUT+name+'-s.webp').resize(80,80,{fit:'cover'}).raw().toBuffer({resolveWithObject:true});let s=0;for(let k=0;k<data.length;k+=info.channels){const r=data[k],g=data[k+1],b=data[k+2];if(r>150&&r>g+15&&g>b+5&&r<250)s++}return s/6400}
+for(const p of products){let best=null,score=0;for(const im of p.images.slice(1)){const v=await skin(im);if(v>score){score=v;best=im}}p.hover=score>=.15?best:p.images[1]||null;}
+writeFileSync(ROOT+'dist/presets.js',`/* Data e-shopu Lucy Diamonds převzatá z https://bylucy.braveshop.cz/ (stav 1. 12. 2026).\n   Generuje tools/build-data.mjs ze složky raw/ – ručně neupravovat, raději upravit generátor. */\nwindow.SHOP=${JSON.stringify(SHOP)};\n`);
 console.log(`produktů ${products.length}, stránek ${Object.keys(pages).length}, obrázků ${n} (z toho upscale ${up})`);
