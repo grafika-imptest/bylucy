@@ -58,7 +58,7 @@ npm test         # funkční testy v Edge (21 scénářů, desktop 1440 / tablet
 ```
 
 - Nasazuje se **jen obsah složky `dist/`** na libovolný statický hosting (cesty jsou relativní).
-- **Cache-busting:** po změně CSS/JS zvýšit `?v=N` u odkazů v `dist/index.html` (teď `v=17`).
+- **Cache-busting:** po změně CSS/JS zvýšit `?v=N` u odkazů v `dist/index.html` (teď `v=19`).
 - Nasazení náhledu na GitHub Pages (větev `gh-pages` = obsah `dist/`): `git subtree split --prefix dist -b gh-pages && git push -f origin gh-pages`.
 
 ---
@@ -111,7 +111,7 @@ Veškerý obsah je v `dist/presets.js` v objektu `window.SHOP`:
 1. **Hero slider** přes celou obrazovku pod průhlednou hlavičkou, hlavička se při scrollu dolů skrývá. **Automatické přepínání po 6 s** (proměnná `--hero-dur` a `data-autoplay` na `.hero`), fotka se během slidu pomalu přibližuje (zoom 1 → 1,09), průběh je tenká linka pod kartou produktu (na mobilu nad šipkami). Pauza při najetí na kartu, tlačítka nebo šipky, při skryté záložce a mimo obrazovku; při `prefers-reduced-motion` se nepřepíná.
 2. **Produktová karta** 4:5 – packshot, při najetí se krátkým prolnutím (0,35 s, bez multiply) vymění za **fotku v akci** (prsten na ruce, náhrdelník na krku). Fotku vybírá generátor dat podle podílu tónů pleti (pole `hover`); když šperk žádnou takovou nemá, použije 2. fotku galerie. Dál rychlý nákup, oblíbené, porovnání, tečky barev zlata.
 3. **Varianty šperku** – barva zlata (vzorník), velikost prstenu (povinná, bez ní nejde do košíku), rytina s textem do 30 znaků. Varianta se propisuje do košíku i objednávky.
-4. **Mega menu** s podkategoriemi, rádcem a náhledem fotky. **Burger menu i na desktopu** (úplně vpravo za košíkem, popisek „Menu“ od 1281 px; na mobilu vlevo): Kolekce Bubbles, Na zakázku, Gravírování, Certifikáty, O nás, Kontakty, průvodci, kontakt na showroom, účet, oblíbené, porovnání a měna. V hlavičce zůstávají jen kategorie a ikony; mezi 1001–1200 px se ikony účtu, porovnání a kontaktu přesouvají do menu.
+4. **Mega menu** s podkategoriemi, rádcem a náhledem fotky. **Burger menu i na desktopu** (úplně vpravo za košíkem na desktopu i mobilu, popisek „Menu“ od 1281 px): Kolekce Bubbles, Na zakázku, Gravírování, Certifikáty, O nás, Kontakty, průvodci, kontakt na showroom, účet, oblíbené, porovnání a měna. V hlavičce zůstávají jen kategorie a ikony; mezi 1001–1200 px se ikony účtu, porovnání a kontaktu přesouvají do menu.
 5. **Karusely** tažením myší se setrvačností a ukazatelem průběhu.
 6. **Detail šperku** – galerie (na mobilu posuvná), lepicí panel s nákupem, odkaz na průvodce velikostmi, mobilní nákupní lišta.
 7. **Katalog** – filtry (cena, barva zlata, druh kamene, kolekce, oblíbené, skladem), řazení, živé hledání bez diakritiky (více slov).

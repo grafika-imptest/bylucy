@@ -1015,3 +1015,9 @@ footer h3{font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:
  .logo img{width:clamp(190px,13vw,240px)}
 }
 @media(min-width:1001px) and (max-width:1280px){.logo img{width:160px}}
+/* mobil: logo vlevo, ikony a burger úplně vpravo (stejně jako na desktopu) */
+@media(max-width:1000px){
+ .header-main{grid-template-columns:1fr auto auto;gap:12px}
+ .logo{order:1;justify-self:start}.header-actions{order:3}.mobile-menu{order:4;justify-content:flex-end;margin-left:4px}
+}
+@media(max-width:1000px){.mega-menu>div:first-child>a{font-family:var(--font-display);letter-spacing:0}}
