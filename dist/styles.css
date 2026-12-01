@@ -1021,3 +1021,17 @@ footer h3{font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:
  .logo{order:1;justify-self:start}.header-actions{order:3}.mobile-menu{order:4;justify-content:flex-end;margin-left:4px}
 }
 @media(max-width:1000px){.mega-menu>div:first-child>a{font-family:var(--font-display);letter-spacing:0}}
+/* burger menu (desktop): kontaktní panel vpravo – kompaktní řádky s ikonou, ne velké odkazy menu */
+.mega-menu .menu-side{gap:0;padding:clamp(24px,2.2vw,36px);align-self:start}
+.mega-menu .menu-side>.eyebrow{margin-bottom:16px}
+.mega-menu .menu-side>a.contact-item{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:14px;width:100%;padding:16px 0;margin:0;background:none;border:0;border-bottom:1px solid var(--line-2);font-family:var(--font);font-size:13px;letter-spacing:0;opacity:1;transform:none;transition:color .3s}
+.mega-menu .menu-side>a.contact-item:first-of-type{border-top:1px solid var(--line-2)}
+.mega-menu .menu-side>a.contact-item svg{width:40px;height:40px;padding:10px;background:#fff;color:var(--accent);stroke-width:1.4}
+.mega-menu .menu-side>a.contact-item strong{font-size:14px;font-weight:600;letter-spacing:.01em}
+.mega-menu .menu-side>a.contact-item small{font-size:12px;margin-top:3px}
+.mega-menu .menu-side>a.contact-item i{font-size:14px;color:var(--muted);transition:transform .4s var(--ease),color .3s}
+.mega-menu .menu-side>a.contact-item:hover{color:var(--accent);transform:none}.mega-menu .menu-side>a.contact-item:hover i{transform:translate(3px,-3px);color:var(--accent)}
+.mega-menu>.menu-side:hover>a{opacity:1}
+.mega-menu .menu-side .menu-btns{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.mega-menu .menu-side .menu-btns .btn{min-height:42px;padding:0 14px;font-size:10px;letter-spacing:.14em;background:#fff;border-color:var(--line-2);color:var(--ink)}
+.mega-menu .menu-side .menu-btns .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}

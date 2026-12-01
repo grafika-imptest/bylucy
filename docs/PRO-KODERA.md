@@ -58,7 +58,7 @@ npm test         # funkční testy v Edge (21 scénářů, desktop 1440 / tablet
 ```
 
 - Nasazuje se **jen obsah složky `dist/`** na libovolný statický hosting (cesty jsou relativní).
-- **Cache-busting:** po změně CSS/JS zvýšit `?v=N` u odkazů v `dist/index.html` (teď `v=19`).
+- **Cache-busting:** po změně CSS/JS zvýšit `?v=N` u odkazů v `dist/index.html` (teď `v=20`).
 - Nasazení náhledu na GitHub Pages (větev `gh-pages` = obsah `dist/`): `git subtree split --prefix dist -b gh-pages && git push -f origin gh-pages`.
 
 ---
