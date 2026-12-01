@@ -62,8 +62,7 @@ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!fine.matches)ret
 document.addEventListener('pointerleave',()=>{ts=0;if(!cursorRaf)cursorRaf=requestAnimationFrame(cursorLoop)});
 addEventListener('pointerdown',()=>cursorEl.classList.add('is-down'));addEventListener('pointerup',()=>cursorEl.classList.remove('is-down'));
 
-/* ---------- Magnetická tlačítka ---------- */
-document.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches)return;const m=e.target.closest('[data-magnetic]');$$('[data-magnetic].is-mag').forEach(x=>{if(x!==m){x.classList.remove('is-mag');x.style.transform=''}});if(!m)return;const r=m.getBoundingClientRect();m.classList.add('is-mag');m.style.transform=`translate(${((e.clientX-r.left-r.width/2)*.18).toFixed(1)}px,${((e.clientY-r.top-r.height/2)*.3).toFixed(1)}px)`;},{passive:true});
+/* Magnetická tlačítka (posun za myší) jsou u ByLucy záměrně vypnutá – tlačítka mají jen odlesk a jemné zvětšení (styles.css). */
 
 /* ---------- Úvodní slider ---------- */
 function heroGo(dir){const slides=$$('.hero-slide');if(slides.length<2)return;heroSlide=(heroSlide+dir+slides.length)%slides.length;slides.forEach((s,i)=>{const on=i===heroSlide;s.classList.toggle('is-active',on);if(on)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');s.dataset.cursor=on?'Další ⟶':'';const h=$('[data-split]',s);if(h){h.classList.remove('is-in');if(on)requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('is-in')))}});const c=$('.hero-count b');if(c)c.textContent='0'+(heroSlide+1);}

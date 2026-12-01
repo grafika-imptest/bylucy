@@ -1003,3 +1003,8 @@ footer h3{font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:
 .btn::after,.scene-cta::after,.quick-add::after{width:70%;transform:translateX(-160%) skewX(-18deg)}
 .btn.dark::after,.scene-cta::after,.quick-add::after,.btn:not(.dark):not(.light):hover::after{background:linear-gradient(105deg,transparent 10%,rgba(255,255,255,.08) 30%,rgba(255,255,255,.32) 44%,rgba(255,248,230,.6) 50%,rgba(255,255,255,.32) 56%,rgba(255,255,255,.08) 70%,transparent 90%)}
 .btn:hover::after,.scene-cta:hover::after,.quick-add:hover::after,.btn:focus-visible::after{transform:translateX(230%) skewX(-18deg);transition:transform 1.25s cubic-bezier(.45,.05,.35,1),opacity .2s}
+/* hover karty: fotka v akci kompletně nahradí packshot (bez multiply), krátké čisté prolnutí */
+.product-image .card-alt{mix-blend-mode:normal!important;background:var(--card);opacity:0;transform:scale(1.03);transition:opacity .35s ease,transform .9s var(--ease)}
+.product-image:hover .card-alt,.product-image:focus-within .card-alt{opacity:1;transform:scale(1)}
+.product-image:hover .card-img:not(.card-alt){transform:none}
+@media(hover:none){.product-image .card-alt{display:none}}
