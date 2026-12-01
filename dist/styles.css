@@ -925,3 +925,81 @@ footer h3{font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:
 .page-figure.is-small{max-width:min(360px,100%)}
 @media(max-width:760px){#announcement-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:74vw;font-size:10px;letter-spacing:.1em}.hero-tag{display:none}}
 .co-steps .is-current>span{background:var(--accent);border-color:var(--accent)}.co-steps .is-current .co-step-ic{background:#fff;color:var(--accent)}.co-steps .is-done .co-step-ic{background:var(--mist);color:var(--accent)}
+/* myš v hero zůstává kulatá (jediná výjimka z ostrých hran mimo vzorníky) */
+.hero-scroll{border-radius:14px}.hero-scroll span{border-radius:2px}
+.hero h1{font-size:clamp(44px,min(6vw,10vh),120px)}
+/* hlavička: kategorie uprostřed, vedlejší odkazy a měna v burger menu i na desktopu */
+.editorial-nav,.language{display:none!important}
+@media(min-width:1001px){
+ .header-main{grid-template-columns:auto auto 1fr auto;gap:clamp(16px,2vw,40px)}
+ .mobile-menu{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+ .mobile-menu .menu-label{display:inline}
+ .header-actions{gap:clamp(12px,1.1vw,18px)}
+ .category-nav{gap:clamp(14px,1.6vw,32px)}
+ .mega-menu.is-burger{grid-template-columns:1fr 1fr 1.1fr}
+ .mega-menu.is-burger>div>a{font-family:var(--font-display);font-size:clamp(24px,1.9vw,32px);letter-spacing:0}
+}
+@media(min-width:1001px) and (max-width:1280px){.category-nav{font-size:10px;letter-spacing:.1em;gap:12px}.mobile-menu .menu-label{display:none}}
+
+.menu-side{display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--card);padding:28px}
+.menu-side .contact-item{width:100%;background:#fff}
+.menu-side .menu-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.mobile-menu .menu-label{display:none}
+@media(min-width:1281px){.mobile-menu .menu-label{display:inline}}
+@media(min-width:1001px) and (max-width:1200px){.compare-icon,.account-icon,.contact-icon{display:none!important}.category-nav{gap:10px}.logo img{width:140px}}
+/* hero: automatické přepínání (6 s), pomalý zoom fotky k divákovi, průběh pod kartou produktu */
+.hero-img{transform:scale(1);transition:none}
+.hero-slide.is-active .hero-img{animation:hero-zoom calc(var(--hero-dur,6s) + 1.6s) linear both}
+@keyframes hero-zoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+.hero-label{flex-wrap:nowrap}
+.hero-progress{position:absolute;left:0;right:0;bottom:-10px;height:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.hero-progress b,.hero-mbar b{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.hero-slide.is-active .hero-progress b,.hero-slide.is-active .hero-mbar b{animation:hero-progress var(--hero-dur,6s) linear both}
+@keyframes hero-progress{to{transform:scaleX(1)}}
+.hero-mbar{display:none}
+.hero.is-paused .hero-img,.hero.is-paused .hero-progress b,.hero.is-paused .hero-mbar b{animation-play-state:paused}
+@media(max-width:760px){.hero-mbar{display:block;position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:118px;height:2px;background:rgba(255,255,255,.28);overflow:hidden}}
+@media(prefers-reduced-motion:reduce){.hero-slide.is-active .hero-img{animation:none}.hero-progress,.hero-mbar{display:none!important}}
+/* nadpisky (eyebrow) nad fotkou vždy bílé */
+.eyebrow.light,.bento-copy .eyebrow,.hero .eyebrow,.collection-feature:not(.is-light) .eyebrow,.mega-image .eyebrow{color:#fff}
+/* plovoucí šperky bez rámečku a stínu – packshot splyne s bílou stránkou */
+.floating-product{background:transparent!important;box-shadow:none!important;overflow:visible}
+.floating-product img{mix-blend-mode:multiply;filter:none;box-shadow:none}
+@media(max-width:760px){.hero-slide:nth-child(2) .hero-img{object-position:70% 50%}.hero-slide:nth-child(3) .hero-img{object-position:66% 50%}}
+.floating-product img{-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side,#000 58%,transparent 100%);transform:scale(1.15)}.floating-product:hover img{transform:scale(1.2)}
+.floating-product img{filter:brightness(1.05) contrast(1.04)}
+
+/* ---------- Tlačítka: odlesk jako na šperku + jemné zvětšení ----------
+   Přes tlačítko při najetí přejede šikmý pruh světla (::after), tlačítko se zvětší o 3 %.
+   Používá vlastnost scale, takže se nebije s magnetickým posunem (inline transform). */
+.btn,.scene-cta,.quick-add,.co-cta{position:relative;overflow:hidden;isolation:isolate;transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease),scale .5s var(--ease)}
+.btn::after,.scene-cta::after,.quick-add::after{content:'';position:absolute;z-index:-1;top:-20%;bottom:-20%;left:0;width:55%;pointer-events:none;
+ background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,.55) 46%,rgba(255,246,226,.75) 50%,rgba(255,255,255,.55) 54%,rgba(255,255,255,0) 80%,transparent 100%);
+ transform:translateX(-140%) skewX(-18deg);opacity:0}
+.btn:hover::after,.scene-cta:hover::after,.quick-add:hover::after,.btn:focus-visible::after{opacity:1;transform:translateX(260%) skewX(-18deg);transition:transform 1s cubic-bezier(.3,.6,.2,1),opacity .2s}
+.btn:hover,.scene-cta:hover,.btn:focus-visible{scale:1.03}
+.quick-add:hover{scale:1.02}
+/* plné zelené tlačítko při najetí zůstává zelené (odlesk je pak dobře vidět), jen se rozjasní */
+.btn.dark:hover,.scene-cta:hover{background:#5A6657;border-color:#5A6657}
+.btn.dark::after,.scene-cta::after{mix-blend-mode:soft-light;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.7) 46%,#fff 50%,rgba(255,255,255,.7) 54%,transparent 80%)}
+/* bílé tlačítko nad fotkou: šampaňský odlesk */
+.btn.light:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn.light::after{background:linear-gradient(105deg,transparent 20%,rgba(214,186,128,.35) 46%,rgba(232,208,150,.6) 50%,rgba(214,186,128,.35) 54%,transparent 80%)}
+.btn:disabled,.btn[disabled]{scale:1}.btn:disabled::after{display:none}
+@media(prefers-reduced-motion:reduce){.btn:hover,.scene-cta:hover,.quick-add:hover{scale:1}.btn::after,.scene-cta::after,.quick-add::after{display:none}}
+
+/* ---------- Ruční výroba: dva sloupce (text na bílé, fotka vpravo), text nikdy přes šperk ---------- */
+@media(min-width:761px){
+ .collection-feature.is-light{display:grid;grid-template-columns:minmax(340px,36%) 1fr;align-items:center;height:auto;min-height:0;padding:clamp(48px,6vw,96px) 0}
+ .collection-feature.is-light>.parallax-wrap{position:relative;inset:auto;order:2;aspect-ratio:2.17/1;overflow:hidden}
+ .collection-feature.is-light .feature-copy{position:relative;inset:auto;top:auto;bottom:auto;left:auto;right:auto;transform:none;max-width:none;padding:0 clamp(24px,3vw,56px) 0 var(--pad)}
+ .collection-feature.is-light .feature-copy h2{font-size:clamp(40px,4vw,76px);line-height:1.02;max-width:none}
+ .collection-feature.is-light .feature-tag{display:none}
+ .collection-feature.is-light img{object-position:50% 50%}
+}
+.btn.dark::after,.scene-cta::after,.quick-add::after{mix-blend-mode:normal;background:linear-gradient(105deg,transparent 18%,rgba(255,255,255,.14) 38%,rgba(255,255,255,.5) 48%,rgba(255,250,236,.75) 50%,rgba(255,255,255,.5) 52%,rgba(255,255,255,.14) 62%,transparent 82%)}
+.btn:not(.dark):not(.light):hover::after{background:linear-gradient(105deg,transparent 18%,rgba(255,255,255,.14) 38%,rgba(255,255,255,.5) 48%,rgba(255,250,236,.75) 50%,rgba(255,255,255,.5) 52%,rgba(255,255,255,.14) 62%,transparent 82%)}
+.btn:hover::after,.scene-cta:hover::after,.quick-add:hover::after,.btn:focus-visible::after{transition:transform 1.1s cubic-bezier(.25,.6,.25,1),opacity .15s}
+.btn::after,.scene-cta::after,.quick-add::after{width:70%;transform:translateX(-160%) skewX(-18deg)}
+.btn.dark::after,.scene-cta::after,.quick-add::after,.btn:not(.dark):not(.light):hover::after{background:linear-gradient(105deg,transparent 10%,rgba(255,255,255,.08) 30%,rgba(255,255,255,.32) 44%,rgba(255,248,230,.6) 50%,rgba(255,255,255,.32) 56%,rgba(255,255,255,.08) 70%,transparent 90%)}
+.btn:hover::after,.scene-cta:hover::after,.quick-add:hover::after,.btn:focus-visible::after{transform:translateX(230%) skewX(-18deg);transition:transform 1.25s cubic-bezier(.45,.05,.35,1),opacity .2s}

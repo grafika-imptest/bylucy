@@ -58,7 +58,7 @@ npm test         # funkční testy v Edge (21 scénářů, desktop 1440 / tablet
 ```
 
 - Nasazuje se **jen obsah složky `dist/`** na libovolný statický hosting (cesty jsou relativní).
-- **Cache-busting:** po změně CSS/JS zvýšit `?v=N` u odkazů v `dist/index.html` (teď `v=3`).
+- **Cache-busting:** po změně CSS/JS zvýšit `?v=N` u odkazů v `dist/index.html` (teď `v=14`).
 - Náhled na GitHub Pages (až na pokyn): `git subtree split --prefix dist -b gh-pages && git push -f origin gh-pages`.
 
 ---
@@ -108,10 +108,10 @@ Veškerý obsah je v `dist/presets.js` v objektu `window.SHOP`:
 
 ## 5. Klíčové funkce k zachování
 
-1. **Hero slider** přes celou obrazovku pod průhlednou hlavičkou, hlavička se při scrollu dolů skrývá.
+1. **Hero slider** přes celou obrazovku pod průhlednou hlavičkou, hlavička se při scrollu dolů skrývá. **Automatické přepínání po 6 s** (proměnná `--hero-dur` a `data-autoplay` na `.hero`), fotka se během slidu pomalu přibližuje (zoom 1 → 1,09), průběh je tenká linka pod kartou produktu (na mobilu nad šipkami). Pauza při najetí na kartu, tlačítka nebo šipky, při skryté záložce a mimo obrazovku; při `prefers-reduced-motion` se nepřepíná.
 2. **Produktová karta** 4:5 – packshot, při najetí prolnutí do druhé fotky (detail na ruce), rychlý nákup, oblíbené, porovnání, tečky barev zlata.
 3. **Varianty šperku** – barva zlata (vzorník), velikost prstenu (povinná, bez ní nejde do košíku), rytina s textem do 30 znaků. Varianta se propisuje do košíku i objednávky.
-4. **Mega menu** s podkategoriemi, rádcem a náhledem fotky.
+4. **Mega menu** s podkategoriemi, rádcem a náhledem fotky. **Burger menu i na desktopu** (vlevo od loga, popisek „Menu“ od 1281 px): Kolekce Bubbles, Na zakázku, Gravírování, Certifikáty, O nás, Kontakty, průvodci, kontakt na showroom, účet, oblíbené, porovnání a měna. V hlavičce zůstávají jen kategorie a ikony; mezi 1001–1200 px se ikony účtu, porovnání a kontaktu přesouvají do menu.
 5. **Karusely** tažením myší se setrvačností a ukazatelem průběhu.
 6. **Detail šperku** – galerie (na mobilu posuvná), lepicí panel s nákupem, odkaz na průvodce velikostmi, mobilní nákupní lišta.
 7. **Katalog** – filtry (cena, barva zlata, druh kamene, kolekce, oblíbené, skladem), řazení, živé hledání bez diakritiky (více slov).
@@ -131,10 +131,13 @@ Veškerý obsah je v `dist/presets.js` v objektu `window.SHOP`:
   - pudrová modř `--powder #B0E0E6` – horní lišta a patička jako na webu
   - šalvěj `#B1BCAE`, mlha `#E6E9E0`, olivová `#73806F`
 - **Ostré hrany:** `border-radius: 0` u karet, tlačítek, polí, obrázků, chipů, dialogů i ikonových tlačítek. Kruhové zůstaly jen vzorníky barev zlata, hotspoty, kurzor a tečky galerie.
-- **Tlačítka:** Montserrat 11 px, verzálky, prostrkání .18em; plné zelené `.btn.dark`, obrysové `.btn`, bílé nad fotkou `.btn.light`.
+- **Tlačítka:** Montserrat 11 px, verzálky, prostrkání .18em; plné zelené `.btn.dark`, obrysové `.btn`, bílé nad fotkou `.btn.light`. **Hover:** šikmý odlesk světla přejede přes tlačítko jako po šperku (`::after`, 1,25 s; na bílém tlačítku šampaňský tón) a tlačítko se zvětší o 3 % (vlastnost `scale`, nebije se s magnetickým posunem). Totéž u „Rychlý nákup“ a CTA scén. Při `prefers-reduced-motion` bez odlesku i zvětšení.
 - **Packshoty** mají `mix-blend-mode: multiply` – bílé pozadí fotek splyne s teplým podkladem karet.
 - **Logo:** `dist/assets/lucy-diamonds-logo.svg` (originál z webu) a bílá verze (přebarvená kopie). **Favicon** `dist/favicon.svg` je dočasný monogram „LD“ – web značky žádný favicon nemá.
-- Responzivita: hlavní zlomy 1000 px a 760 px (měna se skrývá pod 1600 px).
+- Responzivita: hlavní zlomy 1000 px a 760 px, hlavička ověřená na 1100–2560 px.
+- Sekce „Ruční práce našich zlatníků“ je na desktopu ve dvou sloupcích (text na bílé vlevo, fotka vpravo), aby text nikdy neležel přes šperk.
+- Nadpisky (eyebrow) nad fotkou jsou vždy bílé.
+- Plovoucí šperky ve scéně „Každý kus je originál“ jsou bez rámečku a stínu (měkké vyblednutí okrajů maskou). Kulatý zůstal i ukazatel scrollu (myš) v hero.
 
 ---
 

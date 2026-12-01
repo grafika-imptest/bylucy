@@ -84,4 +84,13 @@ const baseShowCart=showCart;showCart=function(){baseShowCart();setupFx($('#drawe
 afterRender(true);
 // Obrázky v detailu: po načtení přepočítat výšky (Lenis, scény).
 addEventListener('load',()=>{lenis?.resize();tick()});
+
+/* ---------- Úvodní slider: automatické přepínání ----------
+   Délku řídí CSS proměnná --hero-dur (6 s) na .hero. Průběh pod kartou produktu (na mobilu nad spodní lištou)
+   je CSS animace; po jejím doběhnutí se přepne na další slide. Pauza: myš nad kartou produktu, tlačítky nebo šipkami, fokus uvnitř, skrytá záložka,
+   hero mimo obrazovku. Při prefers-reduced-motion se nepřepíná. */
+const heroPaused=()=>{const h=$('#main > .hero');if(!h)return;const off=h.getBoundingClientRect().bottom<80;h.classList.toggle('is-paused',document.hidden||!!h.querySelector('.hero-slide.is-active .hero-label:hover,.hero-slide.is-active .hero-links:hover,.slide-controls:hover')||h.contains(document.activeElement)&&document.activeElement!==document.body||off);};
+document.addEventListener('animationend',e=>{if(e.animationName!=='hero-progress'||reduced.matches)return;const slide=e.target.closest('.hero-slide.is-active');if(!slide||!e.target.offsetParent)return;heroGo(1);});
+['mouseover','mouseout','focusin','focusout'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest?.('.hero'))requestAnimationFrame(heroPaused)}));
+document.addEventListener('visibilitychange',heroPaused);addEventListener('scroll',()=>requestAnimationFrame(heroPaused),{passive:true});
 })();
